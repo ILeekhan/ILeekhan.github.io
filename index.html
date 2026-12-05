@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francis Diel Fraga · Desenvolvimento, automação e segurança</title>
+<meta name="description" content="Portfólio de Francis Diel Fraga, estudante de Análise e Desenvolvimento de Sistemas em Porto Alegre: projetos em C#/.NET, React, n8n e Python, e 10 certificados em segurança da informação.">
+<meta property="og:title" content="Francis Diel Fraga">
+<meta property="og:description" content="Desenvolvimento, automação e segurança. Projetos, certificados e contato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: editor de código à noite, calmo e preciso
+     IDEA: o portfólio se comporta como um projeto aberto num IDE: abas de arquivo, log no terminal, barra de status
+     COLOUR: fundo petróleo profundo, tinta clara, ciano de link, âmbar/menta/coral só como cores de sintaxe
+     TYPE: Archivo (larguras 62 a 125) para títulos e texto, IBM Plex Mono para tudo que é código
+     LAYOUT: coluna de títulos à esquerda, conteúdo à direita, alinhado à esquerda */
+  :root {
+    color-scheme: dark;
+    --paper: #0A1C23;
+    --paper-2: #0F2831;
+    --panel: #071419;
+    --ink: #E4EEF0;
+    --ink-soft: #92ACB4;
+    --teal: #5FC3D6;
+    --teal-deep: #1D6B7C;
+    --console: #071419;
+    --console-line: #17323C;
+    --console-text: #CFE1E5;
+    --amber: #F0B23C;
+    --mint: #7FD1B9;
+    --coral: #F08A6E;
+    --violet: #C9A2F2;
+    --rule: #1C3944;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --sans: "Archivo", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: 28px;
+  }
+  ::selection { background: var(--teal); color: var(--panel); }
+  a { color: var(--teal); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--amber); color: var(--panel); padding: .5rem 1rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 20; }
+
+  /* cabeçalho: barra de abas do editor */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(7, 20, 25, .88); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  header.top .wrap { display: flex; align-items: stretch; gap: 1.5rem; }
+  .handle {
+    display: flex; align-items: center; gap: .5rem; padding: .8rem 0;
+    font-family: var(--mono); font-size: .9rem; color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .handle i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(127,209,185,.6); animation: ping 2.4s ease-out infinite; }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a {
+    position: relative; display: flex; align-items: center; gap: .45rem; padding: .8rem 1rem;
+    font-family: var(--mono); font-size: .82rem; color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+    border-left: 1px solid var(--rule);
+  }
+  .tabs a:last-child { border-right: 1px solid var(--rule); }
+  .tabs a::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--teal);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .tabs a:hover, .tabs a.on { color: var(--ink); background: var(--paper-2); }
+  .tabs a:hover::after, .tabs a.on::after { transform: scaleX(1); }
+  .tabs b { font-weight: 500; font-size: .7rem; }
+  .handle, .tabs a { flex: none; }
+  @media (max-width: 760px) {
+    header.top .wrap { flex-wrap: wrap; gap: 0; padding: 0; }
+    .handle { padding: .65rem 1.5rem .35rem; }
+    .tabs { margin-left: 0; width: 100%; border-top: 1px solid var(--rule); }
+    .tabs a { padding: .6rem .9rem; }
+    .tabs a:first-child { border-left: 0; }
+  }
+  .ext-md { color: var(--teal); } .ext-js { color: var(--amber); } .ext-json { color: var(--mint); }
+  .ext-csv { color: var(--violet); } .ext-sh { color: var(--coral); }
+
+  /* hero */
+  .hero { padding-top: 4.5rem; padding-bottom: 2.5rem; }
+  .path { margin: 0 0 1.5rem; font-family: var(--mono); font-size: .85rem; color: var(--ink-soft); }
+  .path span { color: var(--mint); }
+  .hero h1 {
+    margin: 0; font-weight: 800; font-stretch: 125%;
+    font-size: clamp(2.75rem, 9vw, 7.25rem); line-height: .92; letter-spacing: -.035em;
+    cursor: default;
+  }
+  .hero h1 > span { display: block; animation: reveal .9s cubic-bezier(.7,0,.2,1) both; }
+  .hero h1 > span:last-child { font-stretch: 62%; font-weight: 500; color: var(--teal); letter-spacing: -.02em; animation-delay: .25s; }
+  .caret { display: inline-block; width: .08em; height: .8em; margin-left: .06em; background: var(--amber); vertical-align: -.02em; animation: blink 1.1s steps(1) infinite 1.2s; }
+  .hero h1:hover > span:first-child { animation: glitch .45s steps(2) 1; }
+  .role { margin: 1.75rem 0 0; font-family: var(--mono); font-size: clamp(.95rem, 2.4vw, 1.15rem); color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6ch; }
+  .role .k { color: var(--violet); }
+  .rotator { display: inline-block; height: 1.6em; overflow: hidden; vertical-align: bottom; color: var(--amber); }
+  .rotator > span { display: block; animation: roll 12s cubic-bezier(.7,0,.2,1) infinite 1.5s; }
+  .rotator > span > span { display: block; height: 1.6em; line-height: 1.6em; white-space: nowrap; }
+  .lede { max-width: 38rem; margin: 1.25rem 0 0; font-size: 1.15rem; color: var(--ink-soft); }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .hero-actions { margin-top: 1.75rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: .7rem 1.15rem; border-radius: 4px; font-weight: 600; font-size: .95rem;
+    text-decoration: none; border: 1px solid var(--teal); transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn.solid { background: var(--teal); color: var(--panel); }
+  .btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -8px rgba(95,195,214,.7); }
+  .btn.line { color: var(--ink); border-color: #2D515D; }
+  .btn.line:hover { border-color: var(--teal); background: rgba(95,195,214,.08); }
+
+  /* console */
+  .console {
+    position: relative; margin: 3rem 0 0; background: var(--console); color: var(--console-text);
+    border: 1px solid var(--console-line); border-radius: 10px; overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(95,195,214,.04);
+  }
+  .console::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -40%; height: 40%; pointer-events: none; z-index: 1;
+    background: linear-gradient(transparent, rgba(95,195,214,.10), transparent);
+    animation: sweep 2.2s ease-in-out .3s 1 both;
+  }
+  .console-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: .85rem 1.25rem; border-bottom: 1px solid var(--console-line);
+    font-family: var(--mono); font-size: .8rem; color: #8FB0B8;
+  }
+  .console-bar b { color: var(--mint); font-weight: 500; }
+  .dots { display: inline-flex; gap: .35rem; margin-right: .75rem; vertical-align: middle; }
+  .dots i { width: .6rem; height: .6rem; border-radius: 50%; background: #23434E; }
+  .filters { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .filters button {
+    font: inherit; font-size: .78rem; color: #8FB0B8; background: transparent;
+    border: 1px solid var(--console-line); border-radius: 999px; padding: .2rem .7rem; cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .filters button:hover { color: var(--console-text); border-color: #3B6370; }
+  .filters button[aria-pressed="true"] { background: var(--console-text); color: var(--console); border-color: var(--console-text); }
+  .log { list-style: none; margin: 0; padding: .75rem 0 1rem; font-family: var(--mono); font-size: .86rem; line-height: 1.55; }
+  .log li { display: grid; grid-template-columns: 6.5rem 4.25rem 1fr; gap: 1rem; padding: .3rem 1.25rem; }
+  .log li:hover { background: rgba(255,255,255,.035); }
+  .log li[hidden] { display: none; }
+  .log .when { color: #6F929B; }
+  .log .lvl { font-weight: 500; }
+  .lvl.cert { color: var(--amber); } .lvl.ship { color: var(--mint); } .lvl.build { color: var(--coral); }
+  .lvl.study { color: #9EC3FF; } .lvl.teach { color: var(--violet); }
+  .log a { color: var(--console-text); text-decoration-color: #4C7480; }
+  .log a:hover { color: #fff; }
+  .log .src { color: #6F929B; }
+  .log li.enter { animation: enter .28s ease-out both; }
+  .cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--console-text); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+  @media (max-width: 640px) {
+    .log li { display: flex; flex-wrap: wrap; gap: 0 .75rem; padding: .55rem 1.25rem; }
+    .log li > span:last-child { flex-basis: 100%; }
+    .dots { display: none; }
+  }
+
+  /* seções */
+  section.block { padding: 5.5rem 0 0; }
+  section.block > .wrap { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; }
+  section.block h2 { margin: 0; font-size: 1.6rem; font-weight: 700; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.15; }
+  section.block h2::before { content: "# "; font-family: var(--mono); font-weight: 400; font-stretch: 100%; color: var(--teal); }
+  section.block h2 small { display: block; margin-top: .5rem; font-size: .9rem; font-weight: 400; font-stretch: 100%; color: var(--ink-soft); letter-spacing: 0; }
+  @media (max-width: 820px) { section.block > .wrap { grid-template-columns: 1fr; gap: 1.25rem; } }
+
+  .about p { margin: 0 0 1rem; max-width: 40rem; }
+  .about p:last-child { margin-bottom: 0; }
+
+  /* skills: arquivo aberto no editor */
+  .editor { background: var(--panel); border: 1px solid var(--console-line); border-radius: 10px; overflow: hidden; }
+  .editor-bar { display: flex; align-items: center; gap: .5rem; padding: .6rem 1rem; border-bottom: 1px solid var(--console-line); font-family: var(--mono); font-size: .8rem; color: var(--ink-soft); }
+  .editor-bar b { color: var(--amber); font-weight: 500; }
+  .code { margin: 0; padding: 1rem 0 1.25rem; list-style: none; counter-reset: ln; font-family: var(--mono); font-size: .86rem; line-height: 1.7; }
+  .code > li { counter-increment: ln; display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding-right: 1rem; }
+  .code > li::before { content: counter(ln); text-align: right; padding-right: 1.25rem; color: #3E5F69; user-select: none; }
+  .code > li:hover { background: rgba(95,195,214,.05); }
+  .code > li:hover::before { color: var(--ink-soft); }
+  .code .ind { padding-left: 2ch; }
+  .code .kw { color: var(--violet); } .code .key { color: var(--teal); } .code .cm { color: #5E808A; font-style: italic; }
+  .code .pun { color: var(--ink-soft); }
+  .chips { display: inline; }
+  .chip {
+    display: inline-block; margin: .12rem .3rem .12rem 0; padding: 0 .5rem; border-radius: 4px;
+    color: var(--mint); background: rgba(127,209,185,.07); border: 1px solid rgba(127,209,185,.16);
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .chip:hover { background: rgba(127,209,185,.18); color: #fff; transform: translateY(-1px); }
+  .chip.hot { color: var(--amber); background: rgba(240,178,60,.08); border-color: rgba(240,178,60,.25); }
+  .soft { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem 2rem; }
+  .soft li { padding-left: 1.6rem; position: relative; color: var(--ink-soft); }
+  .soft li::before { content: "✓"; position: absolute; left: 0; color: var(--mint); font-family: var(--mono); }
+  .soft-title { margin: 2.5rem 0 0; font-size: 1.05rem; font-weight: 700; }
+
+  /* projetos */
+  .projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-soft); }
+  .projects li {
+    position: relative; padding: 1.5rem 0 1.5rem 0; border-bottom: 1px solid var(--rule);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 2rem; transition: padding-left .25s ease;
+  }
+  .projects li::before {
+    content: "+"; position: absolute; left: 0; top: 1.55rem; font-family: var(--mono); color: var(--mint);
+    opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .25s;
+  }
+  .projects li:hover { padding-left: 1.5rem; }
+  .projects li:hover::before { opacity: 1; transform: none; }
+  .projects h3 { margin: 0; font-size: 1.3rem; font-weight: 700; font-stretch: 108%; letter-spacing: -.01em; }
+  .projects h3 a, .small h4 a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--teal), var(--teal)) 0 100% / 0 2px no-repeat; transition: background-size .3s ease, color .2s; }
+  .projects h3 a:hover, .small h4 a:hover { color: var(--teal); background-size: 100% 2px; }
+  .projects .stack { grid-column: 1 / -1; font-family: var(--mono); font-size: .8rem; color: var(--amber); }
+  .projects p { grid-column: 1 / -1; margin: .25rem 0 0; max-width: 42rem; color: var(--ink-soft); }
+  .projects .status { font-family: var(--mono); font-size: .78rem; color: var(--mint); text-align: right; white-space: nowrap; }
+  .sub { margin: 3rem 0 0; font-size: 1.1rem; font-weight: 700; padding-bottom: .6rem; border-bottom: 1px solid var(--ink-soft); }
+  .small { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 2.5rem; }
+  .small li { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  .small h4 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .small .stack { font-family: var(--mono); font-size: .76rem; color: var(--amber); }
+  .small p { margin: .3rem 0 0; color: var(--ink-soft); font-size: .95rem; }
+  .more { margin-top: 1.25rem; color: var(--ink-soft); font-size: .95rem; }
+
+  /* certificados */
+  .certs { width: 100%; border-collapse: collapse; font-size: .97rem; }
+  .certs caption { text-align: left; font-weight: 700; padding: 0 0 .5rem; font-size: 1.05rem; }
+  .certs caption span { font-weight: 400; color: var(--ink-soft); font-size: .92rem; }
+  .certs th, .certs td { text-align: left; padding: .7rem .75rem .7rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .certs thead th { font-family: var(--mono); font-size: .76rem; font-weight: 400; color: var(--ink-soft); border-bottom: 1px solid var(--ink-soft); }
+  .certs tbody tr { transition: background .15s; }
+  .certs tbody tr:hover { background: rgba(95,195,214,.05); }
+  .certs td.date { white-space: nowrap; color: var(--ink-soft); font-family: var(--mono); font-size: .85rem; }
+  .certs td.proof { white-space: nowrap; text-align: right; padding-right: 0; }
+  .certs thead th:last-child { text-align: right; padding-right: 0; }
+  .certs + .certs { margin-top: 2.5rem; }
+  @media (max-width: 640px) {
+    .certs thead { display: none; }
+    .certs tr { display: grid; grid-template-columns: minmax(0,1fr) auto; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+    .certs td { border: 0; padding: 0; }
+    .certs td:first-child { grid-column: 1 / -1; }
+  }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem; margin: 0; }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: .25rem 0 0; color: var(--ink-soft); }
+
+  /* contato */
+  .contact { margin-top: 6rem; background: var(--panel); border-top: 1px solid var(--rule); padding: 4.5rem 0 3rem; }
+  .contact h2 { margin: 0; font-size: clamp(2rem, 5.5vw, 3.75rem); font-weight: 800; font-stretch: 118%; letter-spacing: -.03em; line-height: 1; max-width: 18ch; }
+  .contact p { color: var(--ink-soft); max-width: 36rem; margin: 1.25rem 0 0; }
+  .mail { display: inline-block; margin-top: 2rem; font-family: var(--mono); font-size: clamp(1rem, 3vw, 1.5rem); color: var(--amber); }
+  .mail::before { content: "$ mail "; color: var(--ink-soft); }
+  .contact ul { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+  .contact ul a { color: var(--ink); }
+  footer.end { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: .85rem; color: #6F8D95; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+  /* barra de status, como no rodapé de um editor */
+  .statusbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; height: 28px;
+    display: flex; align-items: center; gap: 1.25rem; padding: 0 1rem;
+    background: var(--teal-deep); color: #E6F6F9; font-family: var(--mono); font-size: .74rem; white-space: nowrap; overflow: hidden;
+  }
+  .statusbar .live { display: inline-flex; align-items: center; gap: .45rem; }
+  .statusbar .live i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--mint); animation: ping 2.4s ease-out infinite; }
+  .statusbar .right { margin-left: auto; display: flex; gap: 1.25rem; }
+  @media (max-width: 640px) { .statusbar .opt { display: none; } }
+
+  /* animações */
+  @keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes enter { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes sweep { from { transform: translateY(0); } to { transform: translateY(380%); } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(127,209,185,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(127,209,185,0); } }
+  @keyframes glitch {
+    0%   { text-shadow: 3px 0 var(--coral), -3px 0 var(--teal); transform: translateX(-2px); }
+    50%  { text-shadow: -3px 0 var(--coral), 3px 0 var(--mint); transform: translateX(2px); clip-path: inset(10% 0 35% 0); }
+    100% { text-shadow: none; transform: none; clip-path: none; }
+  }
+  @keyframes roll {
+    0%, 20%  { transform: translateY(0); }
+    25%, 45% { transform: translateY(-1.6em); }
+    50%, 70% { transform: translateY(-3.2em); }
+    75%, 95% { transform: translateY(-4.8em); }
+    100%     { transform: translateY(-6.4em); }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .projects li, .small li, .certs tbody tr, .code > li, .soft li {
+        animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .rotator > span { animation: none !important; }
+  }
+</style>
+<meta name="theme-color" content="#0A1C23">
+<link rel="stylesheet" href="fundo.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="handle" href="#"><i aria-hidden="true"></i>~/ILeekhan</a>
+    <nav class="tabs" aria-label="Seções">
+      <a href="#sobre"><b class="ext-md">MD</b>sobre.md</a>
+      <a href="#skills"><b class="ext-js">JS</b>skills.js</a>
+      <a href="#projetos"><b class="ext-json">{}</b>projetos.json</a>
+      <a href="#certificados"><b class="ext-csv">CSV</b>certificados.csv</a>
+      <a href="#contato"><b class="ext-sh">$</b>contato.sh</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="hero wrap">
+    <p class="path">~/porto-alegre/<span>ads</span> (main)</p>
+    <h1><span>Francis</span><span>Diel Fraga<i class="caret" aria-hidden="true"></i></span></h1>
+    <p class="role"><span><span class="k">const</span> foco =</span>
+      <span class="rotator" aria-hidden="true"><span><span>"APIs seguras"</span><span>"aplicações full-stack"</span><span>"automações com n8n"</span><span>"segurança da informação"</span><span>"APIs seguras"</span></span></span>
+      <span class="sr-only">APIs seguras, aplicações full-stack, automações com n8n e segurança da informação</span>
+    </p>
+    <p class="lede">Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong> em Porto Alegre. Construo aplicações web, APIs e automações, e estudo segurança da informação em laboratórios autorizados. Procuro meu primeiro estágio em tecnologia.</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="curriculo-francis-diel-fraga.pdf" download>Baixar currículo (PDF)</a>
+      <a class="btn line" href="#contato">Falar comigo</a>
+    </div>
+
+    <div class="console" role="region" aria-labelledby="log-title">
+      <div class="console-bar">
+        <span id="log-title"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>francis@portfolio</b>:~$ tail eventos.log</span>
+        <div class="filters" role="group" aria-label="Filtrar eventos">
+          <button type="button" data-f="all" aria-pressed="true">tudo</button>
+          <button type="button" data-f="dev" aria-pressed="false">dev</button>
+          <button type="button" data-f="auto" aria-pressed="false">automação</button>
+          <button type="button" data-f="sec" aria-pressed="false">segurança</button>
+        </div>
+      </div>
+      <ol class="log" id="log" aria-live="polite"></ol>
+    </div>
+  </div>
+
+  <section class="block" id="sobre" aria-labelledby="h-sobre">
+    <div class="wrap">
+      <h2 id="h-sobre">Sobre</h2>
+      <div class="about">
+        <p>Estou no 2º semestre de ADS na Estácio FARGS, com conclusão prevista para o fim de 2028. Fora da sala de aula, aprendo construindo: um sistema de clientes em Flask que começou no 1º semestre e hoje tem OAuth, 2FA e API com tokens, uma aplicação financeira em .NET e React, um gerenciador de tarefas em Angular e fluxos de automação com n8n. Também escrevi a apostila de Python Básico do grupo de estudos AVEONE.</p>
+        <p>Em 2026 concluí 10 cursos certificados em segurança, de análise de logs a Python aplicado à defesa e ao ataque. Isso mudou como eu escrevo código: hoje penso em controle de acesso, validação e auditoria desde o começo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="h-skills">
+    <div class="wrap">
+      <h2 id="h-skills">Skills<small>Linguagens, sistemas e ferramentas que já usei em projeto de verdade.</small></h2>
+      <div>
+        <div class="editor">
+          <div class="editor-bar"><b>JS</b> skills.js</div>
+          <ol class="code">
+            <li><span class="cm">// tudo que uso nos projetos e laboratórios listados abaixo</span></li>
+            <li><span><span class="kw">export const</span> skills <span class="pun">= {</span></span></li>
+            <li><span class="ind"><span class="key">linguagens</span><span class="pun">: [</span> <span class="chips"><span class="chip">C#</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">HTML5</span><span class="chip">CSS3</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">frontEnd</span><span class="pun">: [</span> <span class="chips"><span class="chip">React</span><span class="chip">Angular</span><span class="chip">HTML semântico</span><span class="chip">CSS responsivo</span><span class="chip">acessibilidade</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">backEnd</span><span class="pun">: [</span> <span class="chips"><span class="chip">.NET 8</span><span class="chip">ASP.NET Core</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">APIs REST</span><span class="chip">Entity Framework Core</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">dados</span><span class="pun">: [</span> <span class="chips"><span class="chip">SQLite</span><span class="chip">SQL</span><span class="chip">modelagem de dados</span><span class="chip">JSON</span><span class="chip">CSV</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">automacao</span><span class="pun">: [</span> <span class="chips"><span class="chip">n8n</span><span class="chip">webhooks</span><span class="chip">integrações HTTP</span><span class="chip">scripts Python</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">sistemasOperacionais</span><span class="pun">: [</span> <span class="chips"><span class="chip hot">Linux (Ubuntu)</span><span class="chip">terminal</span><span class="chip">SSH</span><span class="chip">permissões e usuários</span><span class="chip">serviços</span><span class="chip hot">Windows</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">redes</span><span class="pun">: [</span> <span class="chips"><span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">HTTP/HTTPS</span><span class="chip">análise de requisições</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">seguranca</span><span class="pun">: [</span> <span class="chips"><span class="chip">análise de logs</span><span class="chip">testes de APIs</span><span class="chip">controle de acesso</span><span class="chip">OAuth 2.0</span><span class="chip">2FA</span><span class="chip">hash de senhas</span><span class="chip">auditoria</span></span><span class="pun">],</span></span></li>
+            <li><span class="ind"><span class="key">ferramentas</span><span class="pun">: [</span> <span class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Burp Suite</span><span class="chip">Caido</span><span class="chip">PortSwigger</span><span class="chip">AVEONE</span><span class="chip">DevTools</span></span><span class="pun">],</span></span></li>
+            <li><span class="pun">};</span></li>
+          </ol>
+        </div>
+        <h3 class="soft-title">Comportamentais</h3>
+        <ul class="soft">
+          <li>Proatividade e aprendizado contínuo</li><li>Trabalho em equipe e boa comunicação</li><li>Compromisso com prazos e qualidade</li><li>Adaptação a novas ferramentas</li><li>Didática: escrevi uma apostila de Python para iniciantes</li><li>Organização e documentação (READMEs com antes e depois)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projetos" aria-labelledby="h-proj">
+    <div class="wrap">
+      <h2 id="h-proj">Projetos e laboratórios<small>Projetos independentes, feitos para aprender fazendo.</small></h2>
+      <div>
+        <ul class="projects">
+          <li>
+            <h3><a href="https://github.com/ILeekhan/cadastro_clientes">Sistema de Cadastro de Clientes</a></h3>
+            <span class="status">versão 3.0</span>
+            <span class="stack">Python · Flask · SQLite · OAuth 2.0 · 2FA</span>
+            <p>Começou como menu de terminal no 1º semestre e virou aplicação web: CRUD com validação de CPF, papéis de usuário e administrador, auditoria, login com Google, Microsoft e SMS, 2FA com app autenticador e API REST com tokens de acesso.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/ILeekhan/controle-gastos-residenciais">Controle de Gastos Residenciais</a></h3>
+            <span class="status">no GitHub</span>
+            <span class="stack">C# / .NET 8 · React · TypeScript · SQLite</span>
+            <p>Aplicação full-stack com API REST e Entity Framework Core: cadastros, regras de negócio e cálculo de receitas, despesas e saldo.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/ILeekhan/task-manager-angular">Gerenciador de Tarefas</a></h3>
+            <span class="status">no GitHub</span>
+            <span class="stack">Angular · TypeScript · testes unitários</span>
+            <p>Meu primeiro projeto completo em Angular: tarefas por usuário com prioridade, prazo, filtros e desfazer, cadastro com verificação em 2 etapas, senhas com hash PBKDF2 e bloqueio após 5 tentativas. Tem modo dia e noite.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/ILeekhan/toca-dos-ratinhos">Toca dos Ratinhos</a></h3>
+            <span class="status">no GitHub</span>
+            <span class="stack">HTML · CSS · JavaScript · Node.js · SQLite</span>
+            <p>Site educacional com páginas públicas, autenticação, cadastros, painel de estudos e área administrativa.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/ILeekhan/n8n-lead-automation">Automação de Leads</a></h3>
+            <span class="status">no GitHub</span>
+            <span class="stack">n8n · JavaScript · Webhooks · HTTP</span>
+            <p>Fluxo que recebe, trata e encaminha dados de leads por integrações HTTP, sem trabalho manual entre as etapas.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/ILeekhan/guild-backend">guild-backend</a></h3>
+            <span class="status">no GitHub</span>
+            <span class="stack">Node.js · Express · HTML · CSS</span>
+            <p>Servidor e painel web para líderes de guilda de jogo: cadastro de jogadores, criação de raides, tamanhos de grupo e controle de presença.</p>
+          </li>
+          <li>
+            <h3>Python Básico: apostila e plano de ensino</h3>
+            <span class="status">grupo de estudos AVEONE</span>
+            <span class="stack">Python · VS Code · Git · Didática</span>
+            <p>Escrevi uma apostila de 33 páginas que leva do VS Code ao primeiro projeto, com mapas mentais em cada capítulo, e um plano de ensino de 40 horas em 20 encontros que termina num sistema de controle de gastos. <a href="material/apostila-python-basico-aveone.pdf">Apostila (PDF)</a>, <a href="material/plano-de-ensino-python-basico.pdf">plano de ensino (PDF)</a>.</p>
+          </li>
+          <li>
+            <h3>DevLogin SOC/SIEM</h3>
+            <span class="status">em desenvolvimento</span>
+            <span class="stack">Autenticação · Perfis de acesso · Auditoria</span>
+            <p>Sistema de login para estudar autenticação, validação de usuários, perfis de acesso, trilha de auditoria e monitoramento de eventos.</p>
+          </li>
+          <li>
+            <h3>Laboratórios de segurança web e defesa</h3>
+            <span class="status">prática contínua</span>
+            <span class="stack">AVEONE · Caido · Burp Suite · PortSwigger</span>
+            <p>Análise de requisições HTTP, APIs e vulnerabilidades em ambientes autorizados, e correlação de logs web, de autenticação, de aplicação e de firewall.</p>
+          </li>
+        </ul>
+        <h3 class="sub">Mais projetos de front-end</h3>
+        <ul class="small">
+          <li><h4><a href="https://github.com/ILeekhan/SiteLoginNetflix">Clone de streaming</a></h4><span class="stack">HTML · CSS · JavaScript</span><p>Estudo inspirado na Netflix: cadastro com validação de CPF e idade, recuperação de conta em 3 etapas, até 5 perfis, catálogo e busca. <a href="https://ileekhan.github.io/SiteLoginNetflix/">Ver online</a></p></li>
+          <li><h4><a href="https://github.com/ILeekhan/Calculadora">Calculadora</a></h4><span class="stack">HTML · CSS · JavaScript</span><p>Interpretador próprio no lugar de eval, correção de ponto flutuante, histórico, tema claro e 5 capas ilustradas. <a href="https://calculadora-peach-omega.vercel.app/">Ver online</a></p></li>
+          <li><h4><a href="https://github.com/ILeekhan/Site_Loja_Demo">Loja demo</a></h4><span class="stack">HTML · CSS · JavaScript · JSON</span><p>Loja virtual com login, catálogo carregado de JSON e carrinho salvo no navegador.</p></li>
+          <li><h4><a href="https://github.com/ILeekhan/psicologia-site">Site de psicologia</a></h4><span class="stack">HTML · CSS · JavaScript</span><p>Site institucional de uma página para uma psicóloga, com HTML semântico.</p></li>
+        </ul>
+        <p class="more">Todo o código está no <a href="https://github.com/ILeekhan?tab=repositories">meu GitHub</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="certificados" aria-labelledby="h-cert">
+    <div class="wrap">
+      <h2 id="h-cert">Certificados<small>10 cursos concluídos em 2026. Cada um tem o comprovante ao lado.</small></h2>
+      <div>
+        <table class="certs">
+          <caption>Red Team Leaders <span>(verificação online)</span></caption>
+          <thead><tr><th scope="col">Curso</th><th scope="col">Emitido</th><th scope="col">Comprovante</th></tr></thead>
+          <tbody>
+            <tr><td>Introduction to Python for Offensive Security</td><td class="date">20 nov 2026</td><td class="proof"><a href="https://courses.redteamleaders.com/completion/ba31a3f8cd629adc">Verificar</a></td></tr>
+            <tr><td>Introduction to Python for Defensive Security</td><td class="date">19 nov 2026</td><td class="proof"><a href="https://courses.redteamleaders.com/completion/3c3bf8e9236efb04">Verificar</a></td></tr>
+            <tr><td>Introduction to Offensive Security with Artificial Intelligence</td><td class="date">26 out 2026</td><td class="proof"><a href="https://courses.redteamleaders.com/completion/085ce89a0b607166">Verificar</a></td></tr>
+            <tr><td>AV/EDR Evasion Practical Techniques</td><td class="date">21 out 2026</td><td class="proof"><a href="https://courses.redteamleaders.com/completion/dc4b74bcf8b29143">Verificar</a></td></tr>
+            <tr><td>Introduction to Bug Bounty</td><td class="date">21 out 2026</td><td class="proof"><a href="https://courses.redteamleaders.com/completion/76edca0addd15bde">Verificar</a></td></tr>
+            <tr><td>Foundations of Log Analysis for Cyber Defense</td><td class="date">21 out 2026</td><td class="proof"><a href="https://courses.redteamleaders.com/completion/de0507b0fddbb34a">Verificar</a></td></tr>
+          </tbody>
+        </table>
+        <table class="certs">
+          <caption>DuoSentinel Academia <span>(trilha Fundamentos de Cibersegurança)</span></caption>
+          <thead><tr><th scope="col">Módulo</th><th scope="col">Emitido</th><th scope="col">Comprovante</th></tr></thead>
+          <tbody>
+            <tr><td>Programação para cibersegurança (30 níveis)</td><td class="date">24 nov 2026</td><td class="proof"><a href="certificados/duosentinel-programacao.pdf">Ver PDF</a></td></tr>
+            <tr><td>Burp Suite</td><td class="date">24 nov 2026</td><td class="proof"><a href="certificados/duosentinel-burp-suite.pdf">Ver PDF</a></td></tr>
+            <tr><td>Linux (30 níveis)</td><td class="date">23 nov 2026</td><td class="proof"><a href="certificados/duosentinel-linux.pdf">Ver PDF</a></td></tr>
+            <tr><td>Redes (30 níveis)</td><td class="date">23 nov 2026</td><td class="proof"><a href="certificados/duosentinel-redes.pdf">Ver PDF</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="formacao" aria-labelledby="h-form">
+    <div class="wrap">
+      <h2 id="h-form">Formação e idiomas</h2>
+      <dl class="facts">
+        <div><dt>Tecnólogo em Análise e Desenvolvimento de Sistemas</dt><dd>Estácio FARGS, Porto Alegre. 2º semestre em andamento, conclusão prevista no 2º semestre de 2028.</dd></div>
+        <div><dt>Idiomas</dt><dd>Português nativo. Inglês com leitura técnica intermediária. Alemão, francês e espanhol em nível básico.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contato" aria-labelledby="h-contato">
+  <div class="wrap">
+    <h2 id="h-contato">Tem uma vaga de estágio? Vamos conversar.</h2>
+    <p>Topo vagas em desenvolvimento de software, integrações, suporte técnico ou segurança da informação. Respondo rápido por e-mail ou WhatsApp.</p>
+    <a class="mail" href="mailto:francisdielfraga@gmail.com">francisdielfraga@gmail.com</a>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/francis-diel-fraga-53223a27a/">LinkedIn</a></li>
+      <li><a href="https://github.com/ILeekhan">GitHub</a></li>
+      <li><a href="https://wa.me/5551981186784">WhatsApp (51) 98118-6784</a></li>
+      <li><a href="curriculo-francis-diel-fraga.pdf" download>Currículo em PDF</a></li>
+    </ul>
+    <footer class="end">
+      <span>Francis Diel Fraga, Porto Alegre, RS</span>
+      <span>Feito à mão em HTML, CSS e um pouco de JavaScript</span>
+    </footer>
+  </div>
+</section>
+
+<div class="statusbar" aria-hidden="true">
+  <span>⎇ main</span>
+  <span class="live"><i></i>disponível para estágio</span>
+  <span class="right"><span class="opt">Porto Alegre, RS</span><span class="opt">UTF-8</span><span>PT-BR</span></span>
+</div>
+
+<script>
+  // Eventos reais do currículo e dos certificados. f = filtro, l = nível.
+  const events = [
+    { w: "agora",    l: "build", f: "dev",  m: "DevLogin SOC/SIEM: autenticação, perfis de acesso e auditoria", h: "#projetos" },
+    { w: "agora",    l: "study", f: "dev",  m: "ADS na Estácio FARGS, 2º semestre", h: "#formacao" },
+    { w: "24/11/26", l: "cert",  f: "sec",  m: "DuoSentinel: Programação para cibersegurança, 30 níveis", h: "#certificados" },
+    { w: "24/11/26", l: "cert",  f: "sec",  m: "DuoSentinel: Burp Suite", h: "#certificados" },
+    { w: "23/11/26", l: "cert",  f: "sec",  m: "DuoSentinel: Linux e Redes, 30 níveis cada", h: "#certificados" },
+    { w: "20/11/26", l: "cert",  f: "sec",  m: "Python for Offensive Security", src: "Red Team Leaders", h: "#certificados" },
+    { w: "19/11/26", l: "cert",  f: "sec",  m: "Python for Defensive Security", src: "Red Team Leaders", h: "#certificados" },
+    { w: "26/10/26", l: "cert",  f: "sec",  m: "Offensive Security with AI", src: "Red Team Leaders", h: "#certificados" },
+    { w: "21/10/26", l: "cert",  f: "sec",  m: "Log Analysis, Bug Bounty e AV/EDR Evasion", src: "Red Team Leaders", h: "#certificados" },
+    { w: "aveone",   l: "teach", f: "dev",  m: "Apostila e plano de ensino de Python Básico", h: "#projetos" },
+    { w: "repo",     l: "ship",  f: "sec",  m: "Cadastro de Clientes v3: OAuth, 2FA e API com tokens", h: "https://github.com/ILeekhan/cadastro_clientes" },
+    { w: "repo",     l: "ship",  f: "dev",  m: "Gerenciador de Tarefas em Angular", h: "https://github.com/ILeekhan/task-manager-angular" },
+    { w: "repo",     l: "ship",  f: "dev",  m: "Controle de Gastos Residenciais (.NET 8 + React)", h: "https://github.com/ILeekhan/controle-gastos-residenciais" },
+    { w: "repo",     l: "ship",  f: "auto", m: "Automação de Leads com n8n e webhooks", h: "https://github.com/ILeekhan/n8n-lead-automation" },
+    { w: "repo",     l: "ship",  f: "dev",  m: "Toca dos Ratinhos (Node.js + SQLite)", h: "https://github.com/ILeekhan/toca-dos-ratinhos" },
+    { w: "repo",     l: "ship",  f: "dev",  m: "guild-backend (Node.js + Express)", h: "https://github.com/ILeekhan/guild-backend" },
+    { w: "online",   l: "ship",  f: "dev",  m: "Clone de streaming e Calculadora, publicados", h: "#projetos" },
+  ];
+  const log = document.getElementById("log");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function row(e) {
+    const li = document.createElement("li");
+    li.dataset.f = e.f;
+    const when = document.createElement("span"); when.className = "when"; when.textContent = e.w;
+    const lvl = document.createElement("span"); lvl.className = "lvl " + e.l; lvl.textContent = e.l.toUpperCase();
+    const msg = document.createElement("span");
+    const a = document.createElement("a"); a.href = e.h; a.textContent = e.m;
+    msg.appendChild(a);
+    if (e.src) { const s = document.createElement("span"); s.className = "src"; s.textContent = "  [" + e.src + "]"; msg.appendChild(s); }
+    li.append(when, lvl, msg);
+    return li;
+  }
+
+  const cursorLi = document.createElement("li");
+  cursorLi.innerHTML = '<span class="when"></span><span></span><span><span class="cursor" aria-hidden="true"></span></span>';
+
+  if (reduce) {
+    events.forEach(e => log.appendChild(row(e)));
+    log.appendChild(cursorLi);
+  } else {
+    log.appendChild(cursorLi);
+    events.forEach((e, i) => setTimeout(() => {
+      const li = row(e); li.classList.add("enter");
+      log.insertBefore(li, cursorLi);
+      applyFilter();
+    }, 180 + i * 110));
+  }
+
+  let current = "all";
+  function applyFilter() {
+    log.querySelectorAll("li[data-f]").forEach(li => { li.hidden = current !== "all" && li.dataset.f !== current; });
+  }
+  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+    current = b.dataset.f;
+    document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    applyFilter();
+  }));
+  const tabs = [...document.querySelectorAll(".tabs a")];
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) tabs.forEach(t => t.classList.toggle("on", t.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["sobre","skills","projetos","certificados","contato"].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>
+</body>
+</html>

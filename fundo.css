@@ -1,0 +1,95 @@
+/* fundo.css: fundo temático do portfólio (segurança, hacking ético, programação)
+   Camadas:
+   1. papel quadriculado (pontos a cada 24px, linhas a cada 120px)
+   2. azulejo SVG de 480px: trilhas de circuito, chip, cadeado, escudo, grafo de rede,
+      hex dump, comandos e requisições HTTP
+   3. véu escuro que deixa o desenho mais forte no topo e o apaga ao descer
+   Animação: o desenho deriva bem devagar na diagonal (transform, sem repintar a tela),
+   e um feixe de "pacote de dados" atravessa o topo de vez em quando. */
+
+:root {
+  --bg-dot: rgba(95, 195, 214, .13);
+  --bg-line: rgba(95, 195, 214, .045);
+  --bg-tile: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22560%22 height=%22560%22 viewBox=%220 0 560 560%22%3E %3Cg fill=%22none%22 stroke=%22%235FC3D6%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.16%22%3E %3Cpath d=%22M0 80H90l30 30h110l20-20h70%22/%3E%3Ccircle cx=%22324%22 cy=%2290%22 r=%224%22/%3E %3Cpath d=%22M60 0v40l25 25%22/%3E%3Ccircle cx=%2288%22 cy=%2268%22 r=%223%22/%3E %3Cpath d=%22M560 200H470l-30 30v80l-20 20H360%22/%3E%3Ccircle cx=%22356%22 cy=%22330%22 r=%224%22/%3E %3Cpath d=%22M200 560v-60l30-30h90l25-25v-55%22/%3E%3Ccircle cx=%22345%22 cy=%22386%22 r=%224%22/%3E %3Cpath d=%22M0 420h50l20-20h60%22/%3E%3Ccircle cx=%22134%22 cy=%22400%22 r=%223%22/%3E %3Cpath d=%22M470 0v60l-30 30%22/%3E%3Ccircle cx=%22437%22 cy=%2293%22 r=%223%22/%3E %3Cpath d=%22M560 480h-70l-25 25v55%22/%3E %3Cpath d=%22M140 180h40v40h-40z%22/%3E%3Cpath d=%22M150 180v-8M160 180v-8M170 180v-8M150 228v-8M160 228v-8M170 228v-8%22/%3E %3Cpath d=%22M180 200h60l20 20v40%22/%3E%3Ccircle cx=%22260%22 cy=%22264%22 r=%223%22/%3E %3Crect x=%22420%22 y=%22400%22 width=%2226%22 height=%2220%22 rx=%223%22/%3E%3Cpath d=%22M425 400v-7a8 8 0 0 1 16 0v7%22/%3E%3Ccircle cx=%22433%22 cy=%22410%22 r=%222%22/%3E %3Cpath d=%22M70 300l14-8 14 8v14c0 9-7 15-14 18-7-3-14-9-14-18z%22/%3E%3Cpath d=%22M78 312l5 5 8-9%22/%3E %3Ccircle cx=%22300%22 cy=%22200%22 r=%223%22/%3E%3Ccircle cx=%22360%22 cy=%22160%22 r=%223%22/%3E%3Ccircle cx=%22380%22 cy=%22240%22 r=%223%22/%3E %3Cpath d=%22M300 200l60-40 20 80-80-40%22 stroke-dasharray=%223 5%22/%3E %3C/g%3E %3Cg font-family=%22ui-monospace,Menlo,Consolas,monospace%22 font-size=%2211%22 fill=%22%239FD3DD%22 opacity=%220.16%22%3E %3Ctext x=%2220%22 y=%22150%22%3E7f 45 4c 46 02 01 01 00%3C/text%3E %3Ctext x=%22300%22 y=%2240%22%3EGET /api/auth 200%3C/text%3E %3Ctext x=%22390%22 y=%22290%22%3Esha256(%3C/text%3E %3Ctext x=%22230%22 y=%22320%22%3E%26lt;/%26gt;%3C/text%3E %3Ctext x=%2240%22 y=%22520%22%3E%24 nmap -sV 10.0.0.0/24%3C/text%3E %3Ctext x=%22330%22 y=%22470%22%3E%7B %22role%22: %22admin%22 %7D%3C/text%3E %3Ctext x=%22160%22 y=%22390%22%3Eif (%21token) return 401;%3C/text%3E %3Ctext x=%2220%22 y=%22250%22%3Edef scan(port):%3C/text%3E %3Ctext x=%22420%22 y=%22140%22%3E0x1F%3C/text%3E %3Ctext x=%22250%22 y=%22530%22%3E%5B%2B%5D 2FA ok%3C/text%3E %3C/g%3E%3C/svg%3E");
+  --bg-tile-alt: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22560%22 height=%22560%22 viewBox=%220 0 560 560%22%3E %3Cg fill=%22none%22 stroke=%22%23F0B23C%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.12%22%3E %3Cpath d=%22M0 80H90l30 30h110l20-20h70%22/%3E%3Ccircle cx=%22324%22 cy=%2290%22 r=%224%22/%3E %3Cpath d=%22M60 0v40l25 25%22/%3E%3Ccircle cx=%2288%22 cy=%2268%22 r=%223%22/%3E %3Cpath d=%22M560 200H470l-30 30v80l-20 20H360%22/%3E%3Ccircle cx=%22356%22 cy=%22330%22 r=%224%22/%3E %3Cpath d=%22M200 560v-60l30-30h90l25-25v-55%22/%3E%3Ccircle cx=%22345%22 cy=%22386%22 r=%224%22/%3E %3Cpath d=%22M0 420h50l20-20h60%22/%3E%3Ccircle cx=%22134%22 cy=%22400%22 r=%223%22/%3E %3Cpath d=%22M470 0v60l-30 30%22/%3E%3Ccircle cx=%22437%22 cy=%2293%22 r=%223%22/%3E %3Cpath d=%22M560 480h-70l-25 25v55%22/%3E %3Cpath d=%22M140 180h40v40h-40z%22/%3E%3Cpath d=%22M150 180v-8M160 180v-8M170 180v-8M150 228v-8M160 228v-8M170 228v-8%22/%3E %3Cpath d=%22M180 200h60l20 20v40%22/%3E%3Ccircle cx=%22260%22 cy=%22264%22 r=%223%22/%3E %3Crect x=%22420%22 y=%22400%22 width=%2226%22 height=%2220%22 rx=%223%22/%3E%3Cpath d=%22M425 400v-7a8 8 0 0 1 16 0v7%22/%3E%3Ccircle cx=%22433%22 cy=%22410%22 r=%222%22/%3E %3Cpath d=%22M70 300l14-8 14 8v14c0 9-7 15-14 18-7-3-14-9-14-18z%22/%3E%3Cpath d=%22M78 312l5 5 8-9%22/%3E %3Ccircle cx=%22300%22 cy=%22200%22 r=%223%22/%3E%3Ccircle cx=%22360%22 cy=%22160%22 r=%223%22/%3E%3Ccircle cx=%22380%22 cy=%22240%22 r=%223%22/%3E %3Cpath d=%22M300 200l60-40 20 80-80-40%22 stroke-dasharray=%223 5%22/%3E %3C/g%3E %3Cg font-family=%22ui-monospace,Menlo,Consolas,monospace%22 font-size=%2211%22 fill=%22%23CFE1E5%22 opacity=%220.12%22%3E %3Ctext x=%2220%22 y=%22150%22%3E7f 45 4c 46 02 01 01 00%3C/text%3E %3Ctext x=%22300%22 y=%2240%22%3EGET /api/auth 200%3C/text%3E %3Ctext x=%22390%22 y=%22290%22%3Esha256(%3C/text%3E %3Ctext x=%22230%22 y=%22320%22%3E%26lt;/%26gt;%3C/text%3E %3Ctext x=%2240%22 y=%22520%22%3E%24 nmap -sV 10.0.0.0/24%3C/text%3E %3Ctext x=%22330%22 y=%22470%22%3E%7B %22role%22: %22admin%22 %7D%3C/text%3E %3Ctext x=%22160%22 y=%22390%22%3Eif (%21token) return 401;%3C/text%3E %3Ctext x=%2220%22 y=%22250%22%3Edef scan(port):%3C/text%3E %3Ctext x=%22420%22 y=%22140%22%3E0x1F%3C/text%3E %3Ctext x=%22250%22 y=%22530%22%3E%5B%2B%5D 2FA ok%3C/text%3E %3C/g%3E%3C/svg%3E");
+}
+
+body { position: relative; isolation: isolate; }
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -480px; left: -480px;
+  width: calc(100% + 480px); height: calc(100% + 480px);
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    var(--bg-tile),
+    radial-gradient(var(--bg-dot) 1px, transparent 1.4px),
+    linear-gradient(var(--bg-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-line) 1px, transparent 1px);
+  background-size: 480px 480px, 24px 24px, 120px 120px, 120px 120px;
+  will-change: transform;
+  animation: bg-drift 160s linear infinite;
+}
+
+/* véu: mais claro no canto superior direito, mais escuro embaixo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 88% 0%, rgba(95, 195, 214, .10), transparent 70%),
+    radial-gradient(130% 100% at 85% 0%, transparent 0%, rgba(10, 28, 35, .55) 50%, rgba(10, 28, 35, .85) 100%);
+}
+
+/* um feixe que corre pela borda de baixo do cabeçalho, como um pacote passando no cabo */
+header.top::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 180px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal, #5FC3D6), transparent);
+  animation: packet 7s ease-in-out infinite 2s;
+}
+
+/* faixa de contato: o mesmo desenho em âmbar, só do lado direito */
+.contact { position: relative; isolation: isolate; overflow: hidden; }
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bg-tile-alt), radial-gradient(rgba(207, 225, 229, .08) 1px, transparent 1.4px);
+  background-size: 480px 480px, 24px 24px;
+  background-position: 140px 60px, 0 0;
+  -webkit-mask-image: linear-gradient(100deg, transparent 25%, #000 80%);
+          mask-image: linear-gradient(100deg, transparent 25%, #000 80%);
+}
+
+/* console: linhas de varredura de monitor */
+.console::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
+}
+
+@keyframes bg-drift { to { transform: translate3d(480px, 480px, 0); } }
+@keyframes packet {
+  0%   { transform: translateX(-200px); opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { transform: translateX(100vw); opacity: 1; }
+  61%, 100% { opacity: 0; transform: translateX(100vw); }
+}
+
+@media (max-width: 640px) { body::before { opacity: .75; } }
+@media (prefers-reduced-motion: reduce) {
+  body::before, header.top::after { animation: none; }
+  header.top::after { display: none; }
+}
+@media print { body::before, body::after, .contact::before, .console::after, header.top::after { display: none; } }
